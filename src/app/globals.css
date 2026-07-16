@@ -1,26 +1,58 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+@theme {
+  --color-cream: #f5eddf;
+  --color-forest: #2e4237;
+  --color-roast: #3b2f28;
+  --color-muted: #7d6f63;
+  --color-line: rgba(59, 47, 40, 0.14);
+  --color-terracotta: #b85c38;
+
+  --font-display: var(--font-young);
+  --font-sans: var(--font-karla);
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html {
+  scroll-behavior: smooth;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background-color: var(--color-cream);
+  color: var(--color-roast);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+}
+
+::selection {
+  background-color: var(--color-terracotta);
+  color: var(--color-cream);
+}
+
+/* Crosshatch fills for clearly-marked photo placeholders.
+   One tuned for the cream column, one for the forest panel. */
+.placeholder-hatch {
+  background-image: repeating-linear-gradient(
+    -45deg,
+    rgba(59, 47, 40, 0.07) 0 1px,
+    transparent 1px 10px
+  );
+}
+
+.placeholder-hatch-dark {
+  background-image: repeating-linear-gradient(
+    -45deg,
+    rgba(245, 237, 223, 0.12) 0 1px,
+    transparent 1px 10px
+  );
+}
+
+/* Warm, papery treatment for the embedded map */
+.map-warm {
+  filter: grayscale(0.75) sepia(0.25) contrast(0.95);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
 }
